@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.childhealth.platform.mapper.ArticleMapper">
+    
+    <resultMap id="ArticleWithInfoMap" type="com.childhealth.platform.entity.Article">
+        <id property="id" column="id"/>
+        <result property="title" column="title"/>
+        <result property="summary" column="summary"/>
+        <result property="content" column="content"/>
+        <result property="type" column="type"/>
+        <result property="categoryId" column="category_id"/>
+        <result property="diseaseId" column="disease_id"/>
+        <result property="authorId" column="author_id"/>
+        <result property="thumbnail" column="thumbnail"/>
+        <result property="videoUrl" column="video_url"/>
+        <result property="isFeatured" column="is_featured"/>
+        <result property="isTop" column="is_top"/>
+        <result property="viewCount" column="view_count"/>
+        <result property="likeCount" column="like_count"/>
+        <result property="favoriteCount" column="favorite_count"/>
+        <result property="commentCount" column="comment_count"/>
+        <result property="status" column="status"/>
+        <result property="publishedAt" column="published_at"/>
+        <result property="createdAt" column="created_at"/>
+        <result property="updatedAt" column="updated_at"/>
+        <association property="author" javaType="com.childhealth.platform.entity.User">
+            <id property="id" column="author_id"/>
+            <result property="username" column="author_username"/>
+            <result property="realName" column="author_real_name"/>
+        </association>
+    </resultMap>
+    
+    <select id="selectPageWithInfo" resultMap="ArticleWithInfoMap">
+        SELECT 
+            a.*,
+            u.username as author_username,
+            u.real_name as author_real_name
+        FROM articles a
+        LEFT JOIN users u ON a.author_id = u.id
+        WHERE 1=1
+        <if test="keyword != null and keyword != ''">
+            AND (a.title LIKE CONCAT('%', #{keyword}, '%') OR a.summary LIKE CONCAT('%', #{keyword}, '%'))
+        </if>
+        <if test="type != null and type != ''">
+            AND a.type = #{type}
+        </if>
+        <if test="categoryId != null">
+            AND a.category_id = #{categoryId}
+        </if>
+        <if test="status != null and status != ''">
+            AND a.status = #{status}
+        </if>
+        ORDER BY a.is_top DESC, a.published_at DESC
+    </select>
+    
+    <select id="selectDetailById" resultMap="ArticleWithInfoMap">
+        SELECT 
+            a.*,
+            u.username as author_username,
+            u.real_name as author_real_name
+        FROM articles a
+        LEFT JOIN users u ON a.author_id = u.id
+        WHERE a.id = #{id}
+    </select>
+    
+    <select id="selectFeaturedArticles" resultType="com.childhealth.platform.entity.Article">
+        SELECT * FROM articles
+        WHERE status = 'PUBLISHED' AND is_featured = 1
+        ORDER BY published_at DESC
+        LIMIT #{limit}
+    </select>
+    
+    <select id="selectHotArticles" resultType="com.childhealth.platform.entity.Article">
+        SELECT * FROM articles
+        WHERE status = 'PUBLISHED'
+        ORDER BY view_count DESC
+        LIMIT #{limit}
+    </select>
+    
+    <select id="selectRecommendedByHistory" resultType="com.childhealth.platform.entity.Article">
+        SELECT DISTINCT a.* FROM articles a
+        INNER JOIN view_history vh ON vh.target_type = 'ARTICLE'
+        WHERE a.status = 'PUBLISHED'
+        AND a.id != vh.target_id
+        AND vh.user_id = #{userId}
+        ORDER BY a.published_at DESC
+        LIMIT #{limit}
+    </select>
+    
+</mapper>
+

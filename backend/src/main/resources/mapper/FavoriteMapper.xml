@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.childhealth.platform.mapper.FavoriteMapper">
+
+    <!-- 基础结果映射 -->
+    <resultMap id="BaseResultMap" type="com.childhealth.platform.entity.Favorite">
+        <id property="id" column="id"/>
+        <result property="userId" column="user_id"/>
+        <result property="targetType" column="target_type"/>
+        <result property="targetId" column="target_id"/>
+        <result property="createdAt" column="created_at"/>
+    </resultMap>
+
+    <!-- 检查用户是否已收藏 -->
+    <select id="checkFavorite" resultType="int">
+        SELECT COUNT(*) FROM favorites
+        WHERE user_id = #{userId}
+        AND target_type = #{targetType}
+        AND target_id = #{targetId}
+    </select>
+    
+    <!-- 删除收藏 -->
+    <delete id="deleteFavorite">
+        DELETE FROM favorites
+        WHERE user_id = #{userId}
+        AND target_type = #{targetType}
+        AND target_id = #{targetId}
+    </delete>
+    
+    <!-- 获取用户收藏列表 -->
+    <select id="selectUserFavorites" resultType="map">
+        SELECT 
+            f.id,
+            f.target_id,
+            f.created_at,
+            CASE 
+                WHEN f.target_type = 'ARTICLE' THEN a.title
+                WHEN f.target_type = 'DISEASE' THEN d.name
+            END as title,
+            CASE 
+                WHEN f.target_type = 'ARTICLE' THEN a.summary
+                WHEN f.target_type = 'DISEASE' THEN d.description
+            END as summary,
+            CASE 
+                WHEN f.target_type = 'ARTICLE' THEN a.thumbnail
+                ELSE NULL
+            END as thumbnail
+        FROM favorites f
+        LEFT JOIN articles a ON f.target_type = 'ARTICLE' AND f.target_id = a.id
+        LEFT JOIN diseases d ON f.target_type = 'DISEASE' AND f.target_id = d.id
+        WHERE f.user_id = #{userId}
+        AND f.target_type = #{targetType}
+        ORDER BY f.created_at DESC
+    </select>
+
+</mapper>
+

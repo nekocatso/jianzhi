@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.childhealth.platform.mapper.AnswerMapper">
+    
+    <resultMap id="AnswerWithDoctorMap" type="com.childhealth.platform.entity.Answer">
+        <id property="id" column="id"/>
+        <result property="content" column="content"/>
+        <result property="likeCount" column="like_count"/>
+        <result property="isBest" column="is_best"/>
+        <result property="createdAt" column="created_at"/>
+        <association property="doctor" javaType="com.childhealth.platform.entity.User">
+            <id property="id" column="doctor_id"/>
+            <result property="realName" column="real_name"/>
+            <result property="title" column="title"/>
+            <result property="department" column="department"/>
+        </association>
+    </resultMap>
+    
+    <select id="selectByQuestionId" resultMap="AnswerWithDoctorMap">
+        SELECT 
+            a.*,
+            u.real_name,
+            u.title,
+            u.department
+        FROM answers a
+        LEFT JOIN users u ON a.doctor_id = u.id
+        WHERE a.question_id = #{questionId}
+        AND a.status = 1
+        ORDER BY a.is_best DESC, a.created_at DESC
+    </select>
+    
+</mapper>
+

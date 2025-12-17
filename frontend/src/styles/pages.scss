@@ -1,0 +1,188 @@
+// 页面通用样式 - 为所有页面提供统一美化
+@import './theme.scss';
+
+// 通用页面容器
+.page-wrapper {
+  min-height: calc(100vh - 70px);
+  background: $bg-primary;
+  padding: $spacing-xxl 0;
+}
+
+// 通用页面头部
+.page-header-common {
+  text-align: center;
+  margin-bottom: $spacing-xxl;
+  animation: fadeIn 0.6s ease;
+  
+  h1 {
+    font-size: 42px;
+    color: $text-primary;
+    margin-bottom: $spacing-md;
+    font-weight: 700;
+    position: relative;
+    display: inline-block;
+    
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 4px;
+      background: $primary-gradient;
+      border-radius: 2px;
+    }
+  }
+  
+  p {
+    font-size: 18px;
+    color: $text-secondary;
+    margin-top: $spacing-lg;
+  }
+}
+
+// 通用内容卡片
+.content-card-common {
+  background: #fff;
+  border-radius: $radius-lg;
+  padding: $spacing-xl;
+  box-shadow: $shadow-card;
+  transition: $transition-normal;
+  
+  &:hover {
+    box-shadow: $shadow-hover;
+  }
+  
+  h2, h3 {
+    color: $text-primary;
+    font-weight: 600;
+    margin-bottom: $spacing-md;
+    
+    &::before {
+      content: '✨ ';
+      font-size: 1.2em;
+    }
+  }
+}
+
+// 通用按钮样式增强
+.btn-gradient {
+  @include button-style;
+  background: $primary-gradient;
+  color: #fff;
+  border: none;
+  
+  &:hover {
+    opacity: 0.9;
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: $shadow-md;
+  }
+}
+
+// 通用表单样式
+.form-container-common {
+  .el-form-item {
+    margin-bottom: $spacing-lg;
+    
+    :deep(.el-form-item__label) {
+      color: $text-primary;
+      font-weight: 600;
+    }
+    
+    :deep(.el-input__wrapper) {
+      box-shadow: $shadow-sm;
+      border-radius: $radius-md;
+      transition: $transition-normal;
+      
+      &:hover {
+        box-shadow: $shadow-md;
+      }
+    }
+  }
+}
+
+// 通用列表项样式
+.list-item-common {
+  background: #fff;
+  border-radius: $radius-md;
+  padding: $spacing-md;
+  margin-bottom: $spacing-sm;
+  box-shadow: $shadow-sm;
+  transition: $transition-normal;
+  cursor: pointer;
+  
+  &:hover {
+    transform: translateX(8px);
+    box-shadow: $shadow-md;
+    background: $bg-primary;
+  }
+}
+
+// 通用标签样式
+.tag-common {
+  padding: 4px 12px;
+  border-radius: $radius-sm;
+  font-size: 13px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  
+  &.tag-success {
+    background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+    color: #fff;
+  }
+  
+  &.tag-warning {
+    background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+    color: #fff;
+  }
+  
+  &.tag-info {
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    color: #fff;
+  }
+  
+  &.tag-danger {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    color: #fff;
+  }
+}
+
+// 通用网格布局
+.grid-common-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: $spacing-lg;
+}
+
+.grid-common-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: $spacing-lg;
+}
+
+.grid-common-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: $spacing-lg;
+}
+
+// 响应式
+@media (max-width: 992px) {
+  .grid-common-3, .grid-common-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 576px) {
+  .grid-common-2, .grid-common-3, .grid-common-4 {
+    grid-template-columns: 1fr;
+  }
+  
+  .page-header-common h1 {
+    font-size: 28px;
+  }
+}
+

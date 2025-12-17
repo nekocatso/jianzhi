@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.childhealth.platform.mapper.VisitLogMapper">
+
+    <!-- 基础结果映射 -->
+    <resultMap id="BaseResultMap" type="com.childhealth.platform.entity.VisitLog">
+        <id property="id" column="id"/>
+        <result property="userId" column="user_id"/>
+        <result property="targetType" column="target_type"/>
+        <result property="targetId" column="target_id"/>
+        <result property="ip" column="ip"/>
+        <result property="createdAt" column="created_at"/>
+    </resultMap>
+
+    <!-- 按日期统计访问量 -->
+    <select id="countByDate" resultType="map">
+        SELECT 
+            DATE_FORMAT(visit_date, '%m-%d') as date,
+            visit_count as count
+        FROM (
+            SELECT 
+                DATE(created_at) as visit_date,
+                COUNT(*) as visit_count
+            FROM visit_logs
+            WHERE created_at >= DATE_SUB(NOW(), INTERVAL #{days} DAY)
+            GROUP BY DATE(created_at)
+        ) t
+        ORDER BY visit_date ASC
+    </select>
+    
+    <!-- 获取用户浏览历史 -->
+    <select id="selectUserHistory" resultType="map">
+        SELECT 
+            v.id,
+            v.target_type,
+            v.target_id,
+            v.created_at,
+            CASE 
+                WHEN v.target_type = 'ARTICLE' THEN a.title
+                WHEN v.target_type = 'DISEASE' THEN d.name
+            END as title,
+            CASE 
+                WHEN v.target_type = 'ARTICLE' THEN a.summary
+                WHEN v.target_type = 'DISEASE' THEN d.description
+            END as summary
+        FROM visit_logs v
+        LEFT JOIN articles a ON v.target_type = 'ARTICLE' AND v.target_id = a.id
+        LEFT JOIN diseases d ON v.target_type = 'DISEASE' AND v.target_id = d.id
+        WHERE v.user_id = #{userId}
+        <if test="targetType != null and targetType != ''">
+            AND v.target_type = #{targetType}
+        </if>
+        ORDER BY v.created_at DESC
+        LIMIT 100
+    </select>
+    
+    <!-- 删除用户浏览历史 -->
+    <delete id="deleteUserHistory">
+        DELETE FROM visit_logs
+        WHERE user_id = #{userId}
+        <if test="targetType != null and targetType != ''">
+            AND target_type = #{targetType}
+        </if>
+    </delete>
+
+</mapper>
+
