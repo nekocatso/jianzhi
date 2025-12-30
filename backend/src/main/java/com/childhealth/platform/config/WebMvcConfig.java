@@ -41,13 +41,16 @@ public class WebMvcConfig implements WebMvcConfigurer {
             fileUrl = "file://" + uploadPath + "/";
         }
         
+        // 注意：由于server.servlet.context-path=/api
+        // 所以这里不需要再加/api前缀，Spring会自动处理
         registry.addResourceHandler("/uploads/**")
                 .addResourceLocations(fileUrl);
         
-        System.out.println("静态资源映射配置:");
-        System.out.println("  访问路径: /uploads/**");
+        System.out.println("========== 静态资源映射配置 ==========");
+        System.out.println("  访问路径: /api/uploads/** (自动添加context-path)");
         System.out.println("  本地目录: " + uploadPath);
         System.out.println("  文件URL: " + fileUrl);
+        System.out.println("=====================================");
     }
 }
 
