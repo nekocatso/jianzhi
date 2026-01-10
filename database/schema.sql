@@ -1,4 +1,4 @@
--- 儿童健康科普网站数据库设计
+-- 儿童健康科普平台数据库设计
 -- 创建数据库
 CREATE DATABASE IF NOT EXISTS child_health_platform DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
@@ -684,7 +684,7 @@ INSERT INTO comments (target_type, target_id, user_id, content, like_count) VALU
 
 -- 插入系统配置
 INSERT INTO system_config (config_key, config_value, description) VALUES
-('site_name', '儿童健康科普网站', '网站名称'),
+('site_name', '儿童健康科普平台', '网站名称'),
 ('site_description', '专注于儿童疾病知识科普与健康咨询', '网站描述'),
 ('upload_max_size', '10485760', '文件上传最大大小（字节）'),
 ('article_page_size', '10', '文章列表每页显示数量'),

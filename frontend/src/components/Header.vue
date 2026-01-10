@@ -3,7 +3,7 @@
     <div class="container">
       <div class="header-content">
         <div class="logo" @click="$router.push('/')">
-          <h1>儿童健康科普网站</h1>
+          <h1>儿童健康科普平台</h1>
         </div>
         
         <nav class="nav">

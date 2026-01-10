@@ -29,7 +29,7 @@ public class SwaggerConfig {
     
     private ApiInfo apiInfo() {
         return new ApiInfoBuilder()
-                .title("儿童健康科普网站 API文档")
+                .title("儿童健康科普平台 API文档")
                 .description("儿童疾病知识科普与健康咨询平台")
                 .version("1.0.0")
                 .contact(new Contact("Child Health Platform Team", "", ""))

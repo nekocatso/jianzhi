@@ -151,7 +151,7 @@ const router = createRouter({
 // 路由守卫
 router.beforeEach((to, from, next) => {
   // 设置页面标题
-  document.title = to.meta.title ? `${to.meta.title} - 儿童健康科普网站` : '儿童健康科普网站'
+  document.title = to.meta.title ? `${to.meta.title} - 儿童健康科普平台` : '儿童健康科普平台'
   
   // 检查是否需要登录
   if (to.meta.requiresAuth) {

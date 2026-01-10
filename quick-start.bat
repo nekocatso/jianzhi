@@ -2,7 +2,7 @@
 chcp 65001 >nul 2>&1
 
 echo ==========================================
-echo   儿童健康科普网站 - 一键启动脚本
+echo   儿童健康科普平台 - 一键启动脚本
 echo ==========================================
 echo.
 echo 本脚本将自动执行：
@@ -99,12 +99,12 @@ echo [4/4] 启动服务...
 echo.
 
 echo 正在启动后端服务...
-start "后端服务 - 儿童健康科普网站" cmd /k "cd backend && mvn spring-boot:run"
+start "后端服务 - 儿童健康科普平台" cmd /k "cd backend && mvn spring-boot:run"
 
 timeout /t 5 /nobreak >nul
 
 echo 正在启动前端服务...
-start "前端服务 - 儿童健康科普网站" cmd /k "cd frontend && npm run serve"
+start "前端服务 - 儿童健康科普平台" cmd /k "cd frontend && npm run serve"
 
 echo.
 echo ========================================
